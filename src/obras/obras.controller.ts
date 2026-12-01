@@ -15,4 +15,13 @@ export class ObrasController {
   findOne(@Param('id') id: string) {
     return this.obrasService.findOne(+id);
   }
+  @Get('genero/:nombre')
+  findByGenero(@Param('nombre') nombre: string) {
+  return this.obrasService.findByGenero(nombre);
+  }
+  @Get(':id/capitulos')
+  getCapitulos(@Param('id') id: string) {
+    return this.obrasService.getCapitulosByObra(+id);
+  }
+  
 }

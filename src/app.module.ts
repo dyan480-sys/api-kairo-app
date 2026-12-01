@@ -20,6 +20,7 @@ import { Obra } from './entities/obra.entity';
       entities: [Usuario, Obra], // Aquí van las entidades globales si las tienes
       synchronize: false,
       namingStrategy: null,
+      autoLoadEntities: true,
     }),
     
     // 2. Módulos de la aplicación (AL MISMO NIVEL QUE TypeOrmModule)

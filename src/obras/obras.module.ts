@@ -1,12 +1,14 @@
-// src/obras/obras.module.ts
 import { Module } from '@nestjs/common';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { Obra } from '../entities/obra.entity';
-import { ObrasController } from './obras.controller'; // Debe coincidir EXACTAMENTE con el nombre del archivo
-import { ObrasService } from './obras.service';       // Debe coincidir EXACTAMENTE con el nombre del archivo
+import { Genero } from '../entities/genero.entity';       // ✅ NUEVO
+import { Capitulo } from '../entities/capitulo.entity';   // ✅ NUEVO
+import { ObraGenero } from '../entities/obra-genero.entity'; // ✅ NUEVO
+import { ObrasController } from './obras.controller';
+import { ObrasService } from './obras.service';
 
 @Module({
-  imports: [TypeOrmModule.forFeature([Obra])],
+  imports: [TypeOrmModule.forFeature([Obra, Genero, Capitulo, ObraGenero])], // ✅ AGREGADOS
   controllers: [ObrasController],
   providers: [ObrasService],
 })
